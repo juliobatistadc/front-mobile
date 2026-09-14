@@ -6,18 +6,24 @@ import MyInput from "./MyInput";
 
 
 function Login() {
-    const API_URL = Platform.OS === "web"
-        ? "http://localhost:3000"
-        : "http://10.0.2.2:3000"
+    const API_URL =
+        Platform.OS === "web"
+            ? "http://localhost:3000"
+            : Platform.OS === "android"
+                ? "http://192.168.180.191:3000"
+                : "http://10.0.2.2:3000";
+
     const [value, setValue] = useState({ email: "", password: "" })
     const [isLogged, setIslogged] = useState("")
     const router = useRouter();
-
+    // console.log(Platform.OS)
     function newValue(value, key) {
         setValue(prev => ({ ...prev, [key]: value }))
     }
 
     async function fetchData() {
+        console.log(Platform.OS)
+        console.log(`${API_URL}/login`)
         for (const key in value) {
             if (!value[key]) {
                 console.log("chave: ", key, " vazia")
@@ -36,6 +42,8 @@ function Login() {
 
         const result = await dataFetch.json();
 
+        console.log(result)
+
         setIslogged(result);
     }
 
@@ -51,7 +59,7 @@ function Login() {
             <SafeAreaProvider>
                 <SafeAreaView>
                     <View style={styles.loginBox}>
-                        <MyInput onChange={newValue} value={value} item={"email"} />
+                        <MyInput onChange={newValue} value={value} item={"email"} keyboardType='email-address' />
                         <MyInput onChange={newValue} value={value} item={"password"} />
                         <Pressable style={styles.button} onPress={fetchData}>
                             <Text style={styles.buttonText}>Send data</Text>

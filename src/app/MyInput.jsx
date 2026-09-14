@@ -1,13 +1,13 @@
 import { StyleSheet, Text, TextInput, View } from "react-native"
 
-function MyInput({ value, item, onChange }) {
+function MyInput({ value, item, onChange, keyboardType = "default" }) {
     return (
         <>
             <View style={styles.container}>
                 <Text style={styles.label}>
                     {item}:
                 </Text>
-                <TextInput value={value[item]} onChangeText={value => onChange(value, item)} style={styles.input} placeholder={`Digite ${item}`} placeholderTextColor="#9CA3AF" keyboardType="numeric" />
+                <TextInput value={value[item]} onChangeText={value => onChange(value, item)} style={styles.input} placeholder={`Digite ${item}`} placeholderTextColor="#9CA3AF" keyboardType={keyboardType} />
             </View>
         </>
     )

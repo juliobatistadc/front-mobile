@@ -1,12 +1,15 @@
-import { useState } from "react"
-import { FlatList, Platform, Pressable, StyleSheet, Text, View } from "react-native"
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context"
-import MyInput from "./MyInput"
+import { useState } from "react";
+import { FlatList, Platform, Pressable, StyleSheet, Text, View } from "react-native";
+import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import MyInput from "./MyInput";
 
 function NewMeasurePage() {
-    const API_URL = Platform.OS === "web"
-        ? "http://localhost:3000"
-        : "http://10.0.2.2:3000"
+    const API_URL =
+        Platform.OS === "web"
+            ? "http://localhost:3000"
+            : Platform.OS === "android"
+                ? "http://192.168.180.191:3000"
+                : "http://10.0.2.2:3000";
 
     const initialValues = {
         "leftArm": "",
@@ -75,7 +78,7 @@ function NewMeasurePage() {
                         </Text>
                     </View>
                     <FlatList style={styles.list} data={fieldList} contentContainerStyle={styles.listContent} keyExtractor={item => item} showsVerticalScrollIndicator={false} renderItem={({ item }) => (
-                        <MyInput onChange={numericOnly} value={value} item={item} />
+                        <MyInput onChange={numericOnly} value={value} item={item} keyboardType='numeric' />
                     )} />
                     <View style={styles.buttonsBox}>
                         <Pressable style={({ pressed }) => [styles.resetButton, pressed && styles.buttonPressed]} onPress={() => setValue(initialValues)}>
