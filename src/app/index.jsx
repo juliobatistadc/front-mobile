@@ -1,17 +1,19 @@
+import Constants from "expo-constants";
+import * as Device from "expo-device";
 import { useRouter } from 'expo-router';
+import Storage from 'expo-sqlite/kv-store';
 import { useEffect, useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import MyInput from "./MyInput";
 
-
 function Login() {
     const API_URL =
         Platform.OS === "web"
             ? "http://localhost:3000"
-            : Platform.OS === "android"
-                ? "http://192.168.180.191:3000"
-                : "http://10.0.2.2:3000";
+            : Device.isDevice
+                ? `http://${Constants.expoConfig.hostUri.split(":")[0]}:3000`
+                : "http://10.0.2.2:3000"
 
     const [value, setValue] = useState({ email: "", password: "" })
     const [isLogged, setIslogged] = useState("")
@@ -42,7 +44,7 @@ function Login() {
 
         const result = await dataFetch.json();
 
-        console.log(result)
+        Storage.setItemSync("ficha-de-treino", JSON.stringify(result));
 
         setIslogged(result);
     }
