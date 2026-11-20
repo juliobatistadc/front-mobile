@@ -1,7 +1,7 @@
 import Storage from 'expo-sqlite/kv-store';
 
 function Home(){
-    const value = Storage.getItemSync("ficha-de-treino");
+    const value = Storage.getItemAsync("ficha-de-treino");
     return(
         <>
         

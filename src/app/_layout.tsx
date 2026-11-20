@@ -4,8 +4,8 @@ export default function Layout() {
   return (
     <Stack>
       <Stack.Screen name="index" />
-      <Stack.Screen name="MyInput" />
       <Stack.Screen name="NewMeasurePage" />
+      <Stack.Screen name="Aliment" />
     </Stack>
   )
 }
