@@ -4,12 +4,11 @@ import { FlatList, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 function NewMeasurePage() {
-    const initialValues = {
-        "NewMeasurePage": "",
-        "Aliment": ""
-    }
-
-    const fieldList = Object.keys(initialValues);
+    const fieldList = [
+        "NewMeasurePage",
+        "Aliment",
+        "ConsumedAliments"
+    ]
 
     const [choice, setChoice] = useState("");
 
